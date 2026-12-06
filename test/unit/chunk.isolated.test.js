@@ -13,7 +13,7 @@
 //
 // Results with a correct slice:
 //   - CHI-01 and CHI-02 still fail, so the defect in issue #2 is in chunk.js
-//     itself (line 33 never increases resIndex). They are skipped until the
+//     itself (line 33 never increases resIndex). They were skipped until the
 //     code freeze, like the other known-defect tests.
 //   - CHI-03 passes, so the undefined values in CH-03 come from slice.js
 //     (issue #3), not from chunk.js.
@@ -40,8 +40,8 @@ describe('chunk: isolated cases (CHI-01 to CHI-06) [isolated: slice replaced by 
   // Returns the (start, end) arguments of every slice call, in order.
   const sliceCalls = () => td.explain(slice).calls.map((call) => call.args.slice(1))
 
-  // Known defect in chunk.js line 33 (issue #2); skipped until the code freeze.
-  it.skip("CHI-01-evenPages [#2]: with a correct slice, chunk(['a', 'b', 'c', 'd'], 2) returns [['a', 'b'], ['c', 'd']]", () => {
+  // Known defect in chunk.js line 33 (issue #2).
+  it("CHI-01-evenPages [#2]: with a correct slice, chunk(['a', 'b', 'c', 'd'], 2) returns [['a', 'b'], ['c', 'd']]", () => {
     const array = makeAbcd()
     td.when(slice(array, 0, 2)).thenReturn(['a', 'b'])
     td.when(slice(array, 2, 4)).thenReturn(['c', 'd'])
@@ -50,8 +50,8 @@ describe('chunk: isolated cases (CHI-01 to CHI-06) [isolated: slice replaced by 
     expect(sliceCalls()).to.deep.equal([[0, 2], [2, 4]])
   })
 
-  // Known defect in chunk.js line 33 (issue #2); skipped until the code freeze.
-  it.skip("CHI-02-lastPagePartial [#2]: with a correct slice, chunk(['a', 'b', 'c', 'd'], 3) returns [['a', 'b', 'c'], ['d']]", () => {
+  // Known defect in chunk.js line 33 (issue #2).
+  it("CHI-02-lastPagePartial [#2]: with a correct slice, chunk(['a', 'b', 'c', 'd'], 3) returns [['a', 'b', 'c'], ['d']]", () => {
     const array = makeAbcd()
     td.when(slice(array, 0, 3)).thenReturn(['a', 'b', 'c'])
     // end 6 is past the array; a correct slice returns only the remaining element.
