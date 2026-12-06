@@ -21,9 +21,10 @@
 // EQ-13 to EQ-15 fail with the current src/eq.js, because line 32 uses loose
 // equality (==), which converts the types before it compares. Their expected
 // values follow the plan and are not changed (report section 3.3). During
-// development these three cases are skipped, so that a new failure in other
-// tests is easy to see. Defect report: issue #5,
-// https://github.com/ruowen6/se200-p2/issues/5 (label test-skipped).
+// development these three cases were skipped, so that a new failure in other
+// tests was easy to see. They were enabled again for the final CI run at the
+// code freeze, where they are expected to fail. Defect report: issue #5,
+// https://github.com/ruowen6/se200-p2/issues/5.
 import { expect } from 'chai'
 import eq from '../../src/eq.js'
 
@@ -89,18 +90,18 @@ describe('eq: Phase 1 plan suite (Part 1 Appendix H)', () => {
     expect(eq(+0, -0)).to.equal(true)
   })
 
-  // Known defect in eq.js line 32, == converts the types (issue #5); skipped until the code freeze.
-  it.skip("EQ-13-num_numInStr [#5]: eq(1, '1') returns false", () => {
+  // Known defect in eq.js line 32, == converts the types (issue #5).
+  it("EQ-13-num_numInStr [#5]: eq(1, '1') returns false", () => {
     expect(eq(1, '1')).to.equal(false)
   })
 
-  // Known defect in eq.js line 32, == converts the types (issue #5); skipped until the code freeze.
-  it.skip('EQ-14-num_bool [#5]: eq(1, true) returns false', () => {
+  // Known defect in eq.js line 32, == converts the types (issue #5).
+  it('EQ-14-num_bool [#5]: eq(1, true) returns false', () => {
     expect(eq(1, true)).to.equal(false)
   })
 
-  // Known defect in eq.js line 32, == converts the types (issue #5); skipped until the code freeze.
-  it.skip("EQ-15-str_strInArr [#5]: eq('a', ['a']) returns false", () => {
+  // Known defect in eq.js line 32, == converts the types (issue #5).
+  it("EQ-15-str_strInArr [#5]: eq('a', ['a']) returns false", () => {
     expect(eqAndCheckUnchanged('a', ['a'])).to.equal(false)
   })
 })
